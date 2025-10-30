@@ -1,0 +1,234 @@
+/* Import a modern font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* --- 1. Root Variables and General Reset --- */
+:root {
+    --primary-blue: #0077c2;      /* Deep ocean blue */
+    --secondary-teal: #00a896;    /* Modern teal accent */
+    --accent-orange: #ff5722;     /* High-priority action color */
+    --background-light: #f7f9fc;
+    --text-dark: #2c3e50;
+    --shadow-subtle: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+/* Smooth scroll for navigation links */
+html {
+    scroll-behavior: smooth;
+}
+
+/* --- 2. Header and Navigation --- */
+header {
+    /* Fantastic Gradient Background */
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-teal) 100%);
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    position: sticky; /* Always visible at the top */
+    top: 0;
+    z-index: 1000;
+}
+
+header h1 {
+    font-weight: 700;
+    font-size: 2em;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 30px;
+    font-weight: 600;
+    position: relative;
+    padding-bottom: 3px;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #e6f7ff;
+}
+
+/* Underline effect on hover for a polished look */
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: white;
+    transition: width 0.3s ease-out;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* --- 3. Main Layout and Section Styling --- */
+main {
+    max-width: 1300px;
+    margin: 30px auto;
+    padding: 0 20px;
+    
+    /* Setup Grid for Fantastic Layout */
+    display: grid;
+    gap: 30px;
+    grid-template-columns: 1fr; /* Default to single column */
+}
+
+/* Desktop Layout (Two Columns) */
+@media (min-width: 1024px) {
+    main {
+        /* Main content area (Search/Assistant) 2/3 width, Feed 1/3 width */
+        grid-template-columns: 2fr 1fr; 
+    }
+    
+    /* Align Search and Assistance on the left column */
+    #search-explore {
+        grid-column: 1 / 2;
+        order: 1; /* Ensure search is visually first */
+    }
+    #lost-assistance {
+        grid-column: 1 / 2;
+        order: 2;
+    }
+    
+    /* Place Recommendations on the right column */
+    #recommendations {
+        grid-column: 2 / 3;
+        grid-row: 1 / 3; /* Stretch it across both rows of the left column */
+        order: 3;
+    }
+}
+
+/* Feature Cards - Realistic Look */
+.feature-card {
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: var(--shadow-subtle);
+    border-top: 5px solid var(--secondary-teal); 
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+h2 {
+    color: var(--primary-blue);
+    margin-bottom: 25px;
+    font-weight: 600;
+    font-size: 1.5em;
+}
+
+/* --- 4. Interactive Elements (Inputs & Buttons) --- */
+.search-bar {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+#search-input, #image-upload {
+    flex-grow: 1;
+    padding: 14px;
+    border: 1px solid #dcdfe6;
+    border-radius: 8px;
+    font-size: 1em;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+#search-input:focus, #image-upload:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(0, 119, 194, 0.2);
+}
+
+/* Generic Button Style (for Search) */
+button {
+    background-color: var(--secondary-teal); 
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1em;
+    transition: background-color 0.3s, transform 0.1s;
+    white-space: nowrap; /* Prevents button text from wrapping */
+}
+
+button:hover {
+    background-color: #008f7b;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* Lost Assistant Button (Using Accent Color for Priority) */
+#analyze-button {
+    background-color: var(--accent-orange); 
+    width: 100%;
+    margin-top: 15px;
+    font-size: 1.1em;
+    padding: 16px;
+    box-shadow: 0 2px 5px rgba(255, 87, 34, 0.3);
+}
+
+#analyze-button:hover {
+    background-color: #e64a19;
+}
+
+/* --- 5. Result Containers and Footer --- */
+.results-container {
+    padding: 20px;
+    background-color: var(--background-light);
+    border-radius: 10px;
+    min-height: 100px;
+    border: 1px dashed #c0d9e8; /* Clean dashed line for "empty" space */
+    color: #555;
+    font-style: italic;
+}
+
+.update-alert {
+    border-left: 5px solid #ffc107; /* Warning yellow for alerts */
+    background-color: #fff8e1;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    font-style: normal;
+}
+
+.update-alert h3 {
+    margin-top: 0;
+    color: #ffc107;
+    font-size: 1.1em;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    margin-top: 50px;
+    border-top: 1px solid #e0e0e0;
+    background-color: white;
+    color: #999;
+    font-size: 0.9em;
+}

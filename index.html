@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderless | AI Travel Assistant</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+    <header>
+        <h1>Wanderless <span class="logo-icon">🌍</span></h1>
+        <nav>
+            <a href="#search-explore">Search</a>
+            <a href="#lost-assistance">Lost Assistant</a>
+            <a href="#recommendations">My Feed</a>
+        </nav>
+    </header>
+
+    <main>
+        <button id="loginButton">Sign In with Cognito</button>
+        <section id="search-explore" class="feature-card">
+            <h2>Search & Explore</h2>
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Attractions, Hotels, Events...">
+                <button id="search-button">Search</button>
+            </div>
+            <div id="search-results" class="results-container">
+                <p>Use the search bar above to find popular spots!</p>
+            </div>
+        </section>
+
+        <section id="lost-assistance" class="feature-card">
+            <h2>Lost Assistant (AI Vision)</h2>
+            <p>Upload a photo of your surroundings (landmark, street sign, etc.)</p>
+            <input type="file" id="image-upload" accept="image/*">
+            <button id="analyze-button">Analyze & Find My Location</button>
+            <div id="location-result" class="results-container">
+                </div>
+        </section>
+
+        <section id="recommendations" class="feature-card">
+            <h2>Your Personalized Feed</h2>
+            <div id="recommendation-list" class="results-container">
+                <article class="update-alert">
+                    <h3>⚡️ Real-time Alert:</h3>
+                    <p>Heavy traffic expected at Eiffel Tower from 4 PM - 6 PM today.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Wanderless Project. Built on AWS.</p>
+    </footer>
+
+    <script src="scripts/main.js"></script> 
+    <script src="scripts/app.js"></script>
+</body>
+</html>
